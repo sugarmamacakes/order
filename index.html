@@ -178,7 +178,7 @@ const IMG = {"brigadeiro-gift-box":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAS
 const CONFIG = JSON.parse(document.getElementById("sm-config").textContent);
 const PHONE = String(CONFIG.phone || "").trim(), EMAIL = String(CONFIG.email || "").trim(), IG = "@sugarmamacakes.au";
 const PHONE_INTL = "61" + PHONE.replace(/\D/g,"").replace(/^0/,"");
-const DEADLINE = new Date("2026-12-17T23:59:59+11:00");
+const DEADLINE = new Date("2026-12-20T23:59:59+11:00");
 const PLACES = ["St Peters","Kensington","Caringbah"];
 const TIMES = ["Morning","Midday","Afternoon","Evening"];
 const COURSES = [
@@ -245,7 +245,7 @@ function hero(){
     ),
     h("div",{class:"year","aria-hidden":"true"},"2026"),
     h("div",{class:"facts"},
-      h("span",{class:"chip"},"Order by ", h("b",null,"Thu 17 Dec")),
+      h("span",{class:"chip"},"Order by ", h("b",null,"Sun 20 Dec")),
       h("span",{class:"chip"},"50% to order · 50% by ", h("b",null,"22 Dec")),
       h("span",{class:"chip"},"Pick-up: St Peters · Kensington · Caringbah"),
       h("span",{class:"chip"},"By appointment only"),
@@ -524,7 +524,7 @@ function ownerPanel(){
     h("div",{class:"row"},
       inp("o-note","Payment note (optional)",P.note,"e.g. Send a screenshot of the transfer"),
       field("o-step","Per-kilo steps", h("select",{id:"o-step"}, [["1","1 kg"],["0.5","0.5 kg"]].map(([v,l])=>h("option",{value:v,selected:String(CONFIG.kgStep||1)===v},l)))),
-      field("o-open","Orders", h("select",{id:"o-open"}, h("option",{value:"1",selected:CONFIG.ordersOpen!==false},"Open (until 17 Dec)"), h("option",{value:"0",selected:CONFIG.ordersOpen===false},"Closed now"))),
+      field("o-open","Orders", h("select",{id:"o-open"}, h("option",{value:"1",selected:CONFIG.ordersOpen!==false},"Open (until 20 Dec)"), h("option",{value:"0",selected:CONFIG.ordersOpen===false},"Closed now"))),
       field("o-wa","WhatsApp button", h("select",{id:"o-wa"}, h("option",{value:"1",selected:!!CONFIG.whatsapp},"Show"), h("option",{value:"0",selected:!CONFIG.whatsapp},"Hide")))
     ),
     h("div",{class:"btns"},
