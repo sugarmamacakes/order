@@ -2,20 +2,20 @@
 <html lang="en-AU">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Order Sugar Mama brigadeiros, carrot cake and empadões. Pick-up in St Peters, Kensington or Caringbah.">
+<meta name="description" content="The Sugar Mama menu: brigadeiros, carrot cake and empadões, made in small batches in Sydney.">
 <meta name="theme-color" content="#FFF4E6">
 <link rel="icon" href="/og-image.jpg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sugar Mama Cakes">
-<meta property="og:title" content="Sugar Mama · Order Online">
-<meta property="og:description" content="Brigadeiros, carrot cake and empadões, made to order. Pick-up in Sydney.">
+<meta property="og:title" content="Sugar Mama · Menu">
+<meta property="og:description" content="Brigadeiros, carrot cake and empadões, made in small batches in Sydney.">
 <meta property="og:url" content="https://order.sugarmamacakes.au/">
 <meta property="og:image" content="https://order.sugarmamacakes.au/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://order.sugarmamacakes.au/og-image.jpg">
-<title>Sugar Mama Orders</title>
+<title>Sugar Mama Menu</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Monoton&family=Unbounded:wght@400;600;800&display=swap">
 <style id="sm-style">
@@ -178,7 +178,7 @@ const IMG = {"brigadeiro-gift-box":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAS
 const CONFIG = JSON.parse(document.getElementById("sm-config").textContent);
 const PHONE = String(CONFIG.phone || "").trim(), EMAIL = String(CONFIG.email || "").trim(), IG = "@sugarmamacakes.au";
 const PHONE_INTL = "61" + PHONE.replace(/\D/g,"").replace(/^0/,"");
-const PLACES = ["St Peters","Kensington","Caringbah"];
+const PLACES = [];
 const TIMES = ["Morning","Midday","Afternoon","Evening"];
 const COURSES = [
   {k:"pies", t:"savoury pies", s:"serve 10–12 · approx. 1.2 kg · in a foil tray"},
@@ -229,11 +229,11 @@ function hero(){
   return h("header",{class:"hero"},
     h("div",null,
       h("div",{class:"eyebrow"},"Sugar Mama Cakes · Sydney"),
-      h("h1",null, h("span",{class:"serif"},"order your"), "Sugar Mama favourites"),
+      h("h1",null, h("span",{class:"serif"},isOpen() ? "order your" : "our menu"), "Sugar Mama favourites"),
     ),
-    h("div",{class:"facts"},
+    !isOpen() ? h("div",{class:"facts"}, h("span",{class:"chip"},"Made to order in small batches")) : h("div",{class:"facts"},
       h("span",{class:"chip"},"50% to order · 50% before pick-up"),
-      h("span",{class:"chip"},"Pick-up: St Peters · Kensington · Caringbah"),
+      PLACES.length ? h("span",{class:"chip"},"Pick-up: " + PLACES.join(" · ")) : null,
       h("span",{class:"chip"},"By appointment only"),
       DISC() ? h("span",{class:"chip"},"Save ", h("b",null,DISC()+"%"), " with PayID or cash") : null
     )
@@ -241,6 +241,7 @@ function hero(){
 }
 
 function stepper(it){
+  if(!isOpen()) return null;
   const q = S.qty[it.id]||0;
   const out = h("output",{"aria-live":"polite",id:"q-"+it.id}, qtyLabel(it,q));
   const minus = h("button",{type:"button","aria-label":"Remove one "+it.n, disabled:q<=0||!isOpen(), onclick:()=>{ S.qty[it.id]=Math.max(0, Math.round((q-step(it))*10)/10); saveDraft(); render(); }},"−");
@@ -543,13 +544,13 @@ function render(){
   if(S.view==="done" && S.order){ app.append(hero(), done()); }
   else{
     app.append(hero());
-    if(!isOpen()) app.append(h("div",{class:"closed"}, h("b",null,"Online ordering is paused right now. "), "To order or ask about dates, text or WhatsApp us on ", h("span",{class:"phone"},PHONE), "."));
+    if(!isOpen()) app.append(h("div",{class:"closed"}, h("b",null,"We're not taking orders just yet. "), "Follow ", h("a",{href:"https://www.instagram.com/sugarmamacakes.au",style:"color:inherit"},IG), " to be the first to know when orders open."));
     if(S.owner && S.ownerOpen) app.append(ownerPanel());
     COURSES.forEach(c => app.append(h("section",{class:"course"},
       h("div",{class:"course-head"}, h("h2",null,c.t), h("span",null,c.s)),
       h("div",{class:"grid"}, menuCards(MENU.filter(it=>it.c===c.k)))
     )));
-    app.append(details(), bar());
+    if(isOpen()) app.append(details(), bar());
   }
   if(S.owner && !S.ownerOpen) app.append(h("button",{class:"owner-btn",type:"button",onclick:()=>{S.ownerOpen=true;S.view="menu";render();window.scrollTo({top:0});}},"Owner settings"));
   app.append(h("footer",null,h("a",{href:HOME},"sugarmamacakes.au"), " · ", IG, " · ", h("span",{class:"phone"},PHONE)));
